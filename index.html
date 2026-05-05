@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>UDS Лояльность | Бонусная программа для бизнеса</title>
+    <!-- Предзагрузка шрифтов и базовые стили -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #0a1e2f;
+            scroll-behavior: smooth;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* прилипающая шапка */
+        .header {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #eef2f6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 28px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1B3DE0, #5A2DE0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #1e2f3e;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #2C4EFF;
+        }
+        .btn-outline {
+            border: 1.5px solid #2C4EFF;
+            background: transparent;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2C4EFF;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #2C4EFF10;
+        }
+        .btn-primary {
+            background: #2C4EFF;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(44,78,255,0.2);
+        }
+        .btn-primary:hover {
+            background: #1A3CD6;
+            transform: translateY(-1px);
+        }
+        .btn-primary-lg {
+            padding: 14px 38px;
+            font-size: 1.1rem;
+        }
+        .section {
+            padding: 80px 0;
+        }
+        .section-sm {
+            padding: 48px 0;
+        }
+        .badge {
+            background: #EFF3FF;
+            color: #2C4EFF;
+            border-radius: 100px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 16px;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hero-left {
+            flex: 1.2;
+            min-width: 280px;
+        }
+        .hero-right {
+            flex: 1;
+            background: linear-gradient(145deg, #F5F9FF, #ffffff);
+            border-radius: 48px;
+            padding: 32px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.08);
+            border: 1px solid #eef2fa;
+        }
+        .stats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 32px 0;
+        }
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .stat-icon {
+            background: #EFF3FF;
+            border-radius: 60px;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        .steps-grid, .features-grid, .tariff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .step-card, .feature-card {
+            background: #F9FBFE;
+            border-radius: 28px;
+            padding: 28px;
+            transition: all 0.2s;
+            border: 1px solid #eef2f0;
+        }
+        .step-number {
+            font-weight: 800;
+            font-size: 2rem;
+            color: #2C4EFF;
+            margin-bottom: 16px;
+        }
+        .price-card {
+            border-radius: 32px;
+            padding: 28px;
+            background: white;
+            border: 1px solid #e9edf2;
+            box-shadow: 0 10px 25px -10px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+        .price-card.popular {
+            border-top: 5px solid #2C4EFF;
+            background: #ffffff;
+            transform: scale(1.02);
+            box-shadow: 0 25px 35px -15px rgba(44,78,255,0.2);
+        }
+        .price {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin: 16px 0 8px;
+        }
+        .price-period {
+            color: #5a6874;
+            font-size: 0.9rem;
+        }
+        .feature-list {
+            list-style: none;
+            margin: 24px 0 32px;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .feature-list li::before {
+            content: "✓";
+            color: #2C4EFF;
+            font-weight: 800;
+        }
+        .contact-info {
+            background: #F2F5FA;
+            border-radius: 48px;
+            padding: 36px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .contact-block {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        footer {
+            border-top: 1px solid #eef2f6;
+            padding: 32px 0;
+            text-align: center;
+            color: #5a6e7c;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 800px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.9rem; }
+            .container { padding: 0 20px; }
+            .section { padding: 50px 0; }
+            .nav { flex-direction: column; }
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #1e2f5a, #2C4EFF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .tag {
+            background: #E9F7F0;
+            color: #1F7B4D;
+            border-radius: 26px;
+            padding: 6px 18px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .form-simple {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 28px;
+        }
+        .form-simple input {
+            flex: 2;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: 1px solid #cfdfed;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .small-text {
+            font-size: 0.8rem;
+            color: #5f7f9e;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="nav">
+            <div class="logo">UDS Partner</div>
+            <div class="nav-links">
+                <a href="#howitworks">Как работает</a>
+                <a href="#features">Возможности</a>
+                <a href="#tariffs">Тарифы</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- ГЕРО СЕКЦИЯ -->
+    <section class="section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-left">
+                    <span class="badge">🚀 Автоматизация лояльности клиентов</span>
+                    <h1>Увеличьте выручку на <span class="text-gradient">30%</span><br> за счёт бонусной программы</h1>
+                    <p style="font-size: 1.2rem; color: #2c3e4e; margin-bottom: 24px;">Клиенты покупают чаще, возвращаются к вам и приводят новых — всё на автопилоте.</p>
+                    <div class="stats-list">
+                        <div class="stat-item"><span class="stat-icon">🔄</span> Частота покупок +47%</div>
+                        <div class="stat-item"><span class="stat-icon">🏆</span> Удержание клиентов до 70%</div>
+                        <div class="stat-item"><span class="stat-icon">👥</span> Новые клиенты без рекламы</div>
+                    </div>
+                    <!-- ЗАМЕНИТЬ ССЫЛКУ / ДЕЙСТВИЕ -->
+                    <button class="btn-primary btn-primary-lg" onclick="document.getElementById('form-trigger').scrollIntoView({behavior:'smooth'})">Запустить за 3 дня →</button>
+                    <p style="margin-top: 18px; font-size: 0.85rem;">🔥 Акция: месяц бесплатного консалтинга</p>
+                </div>
+                <div class="hero-right">
+                    <div style="font-weight: 700; font-size: 1.3rem;">Электронные карты</div>
+                    <p>В мобильном приложении, Telegram-боте или MAX-боте. Умные push‑уведомления и аналитика в личном кабинете.</p>
+                    <div style="margin: 28px 0 12px; background: white; border-radius: 40px; padding: 12px 14px; border: 1px solid #e2e9f0;">
+                        <span>📱 Telegram-бот | 📲 Приложение | 🧠 AI-сегментация</span>
+                    </div>
+                    <div class="small-text">RFM-сегменты, отзывы, сертификаты для ушедших клиентов — всё под контролем.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАК ЭТО РАБОТАЕТ (4 шага) -->
+    <section id="howitworks" class="section" style="background: #FCFDFF;">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+                <span class="badge">Простая механика</span>
+                <h2>Вот как это работает</h2>
+                <p>Выдаёте бонусные карты → начисляете бонусы за покупки и рекомендации → клиенты возвращаются</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card"><div class="step-number">01</div><h3>Бонусные карты</h3><p>Электронные карты в ТГ-боте или приложении. Клиент получает сразу, вы видите всю базу.</p></div>
+                <div class="step-card"><div class="step-number">02</div><h3>Начисляйте бонусы</h3><p>Бонусы = скидка у вас. Мотивируют возвращаться, растёт средний чек.</p></div>
+                <div class="step-card"><div class="step-number">03</div><h3>Бонусы за рекомендации</h3><p>Клиенты приводят друзей — вы получаете новую аудиторию без затрат на рекламу.</p></div>
+                <div class="step-card"><div class="step-number">04</div><h3>Push + кросс-маркетинг</h3><p>Бесплатные уведомления об акциях и партнёрские интеграции с другими бизнесами.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ВОЗМОЖНОСТИ / ПРЕИМУЩЕСТВА -->
+    <section id="features" class="section">
+        <div class="container">
+            <div style="text-align:center;">
+                <span class="badge">Больше, чем просто бонусы</span>
+                <h2>Расширенные инструменты</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card"><span style="font-size: 2rem;">📊</span><h3 style="margin: 12px 0;">Контроль оттока</h3><p>RFM-сегменты, оценки, жалобы и персонализированные сертификаты для возврата ушедших.</p></div>
+                <div class="feature-card"><span style="font-size: 2rem;">🤝</span><h3 style="margin: 12px 0;">Кросс-маркетинг</h3><p>Клиенты других бизнесов идут к вам — поток новых покупателей от партнёров.</p></div>
+                <div class="feature-card"><span style="font-size: 2rem;">📢</span><h3 style="margin: 12px 0;">Push-уведомления</h3><p>Бесплатные сообщения по всей базе — повышение проходимости акций без бюджетов.</p></div>
+                <div class="feature-card"><span style="font-size: 2rem;">🔄</span><h3 style="margin: 12px 0;">Интеграция с кассой</h3><p>Более 70 готовых интеграций, работа с вашей кассой и учёт бонусов в чеке.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК “АКЦИЯ ЗАПУСК ЗА 3 ДНЯ + КОНСАЛТИНГ” -->
+    <section style="background: linear-gradient(110deg, #F2F7FF 0%, #FFFFFF 100%); border-radius: 0px;">
+        <div class="container section-sm">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px;">
+                <div>
+                    <div class="tag">🔥 Ограниченное предложение</div>
+                    <h2 style="margin-top: 16px;">Акция «Запуск за 3 дня в подарок»</h2>
+                    <p style="max-width: 500px;">Получите бесплатный месяц консалтинга от эксперта по внедрению. Мы адаптируем настройки под ваш бизнес, подготовим ТГ-бота и речевой скрипт для сотрудников.</p>
+                    <ul style="margin-top: 18px; list-style: none;">
+                        <li>✓ 15 вопросов → проект внедрения</li>
+                        <li>✓ Установочная встреча + скрипты</li>
+                        <li>✓ Тейбл-тент и обучение персонала</li>
+                        <li>✓ Месяц бесплатной поддержки</li>
+                    </ul>
+                </div>
+                <div id="form-trigger" style="background: white; padding: 32px; border-radius: 40px; min-width: 280px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);">
+                    <h3 style="margin-bottom: 12px;">Получить запуск за 3 дня</h3>
+                    <p style="margin-bottom: 18px;">Оставьте заявку — мы свяжемся с вами</p>
+                    <form id="leadForm" onsubmit="event.preventDefault(); alert('Спасибо! Свяжемся в ближайшее время. (Демо-форма)\nЗамените ссылку отправки на свою CRM.');">
+                        <div class="form-simple">
+                            <input type="text" placeholder="Ваше имя" required>
+                            <input type="tel" placeholder="Телефон или Telegram" required>
+                            <button type="submit" class="btn-primary">Отправить заявку</button>
+                        </div>
+                        <p class="small-text" style="margin-top: 12px;">Нажимая, вы соглашаетесь с обработкой данных. Конфиденциально.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТАРИФЫ -->
+    <section id="tariffs" class="section">
+        <div class="container">
+            <div style="text-align:center; margin-bottom: 24px;">
+                <span class="badge">Выберите свой план</span>
+                <h2>Тарифы на подключение UDS</h2>
+            </div>
+            <div class="tariff-grid">
+                <!-- LITE -->
+                <div class="price-card">
+                    <h3>LITE</h3>
+                    <div class="price">4 000 ₽ <span class="price-period">/ месяц</span></div>
+                    <p style="margin: 8px 0;">от 3 месяцев</p>
+                    <ul class="feature-list">
+                        <li>Ограниченный функционал</li>
+                        <li>Работает с вашей кассой</li>
+                        <li>70+ интеграций</li>
+                        <li>Базовая аналитика</li>
+                    </ul>
+                    <!-- ЗАМЕНИТЬ ССЫЛКУ ТАРИФА -->
+                    <button class="btn-outline" style="width:100%;" onclick="alert('Выбран тариф LITE. Добавьте свою ссылку подключения.')">Подключить →</button>
+                </div>
+                <!-- PRO START -->
+                <div class="price-card">
+                    <h3>PRO START</h3>
+                    <div class="price">10 400 ₽ <span class="price-period">/ месяц</span></div>
+                    <ul class="feature-list">
+                        <li>Полный функционал</li>
+                        <li>Акция «Запуск за 3 дня» в подарок</li>
+                        <li>Push-уведомления + API</li>
+                        <li>Бонусы за рекомендации</li>
+                    </ul>
+                    <button class="btn-primary" style="width:100%;" onclick="alert('Тариф PRO START. Настройка под ваш бизнес.')">Выбрать тариф</button>
+                </div>
+                <!-- PRO Рассрочка -->
+                <div class="price-card popular">
+                    <div class="tag" style="background:#2C4EFF20; align-self:flex-start;">🔥 Популярный</div>
+                    <h3>PRO Рассрочка</h3>
+                    <div class="price">16 000 ₽ <span class="price-period">/ мес (12 мес)</span></div>
+                    <div style="margin-top: -8px; margin-bottom: 12px;">затем 4 000 ₽/мес с 13-го месяца</div>
+                    <ul class="feature-list">
+                        <li>Полный функционал + приоритетная поддержка</li>
+                        <li>Кросс-маркетинг и сегментация RFM</li>
+                        <li>Онboarding специалиста</li>
+                    </ul>
+                    <button class="btn-primary" style="width:100%; background:#1F2A48;" onclick="alert('Рассрочка на 12 месяцев. Уточните условия у менеджера.')">Запросить условия</button>
+                </div>
+                <!-- PRO SMART -->
+                <div class="price-card">
+                    <h3>PRO SMART</h3>
+                    <div class="price">120 000 ₽ <span class="price-period">единоразово</span></div>
+                    <div style="margin-top: -8px; margin-bottom: 12px;">+ 4 000 ₽ / месяц</div>
+                    <ul class="feature-list">
+                        <li>Полный функционал навсегда</li>
+                        <li>Бесплатный запуск за 3 дня</li>
+                        <li>Персональный менеджер</li>
+                    </ul>
+                    <button class="btn-outline" style="width:100%;" onclick="alert('Оплата единоразовая, далее только абонентская плата. Уточните детали.')">Связаться</button>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top: 36px;">* Все тарифы включают акцию «Запуск за 3 дня» при старте до конца месяца</p>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ И ЭКСПЕРТ -->
+    <section id="contacts" class="section-sm">
+        <div class="container">
+            <div class="contact-info">
+                <div class="contact-block">
+                    <span style="font-weight:800; font-size: 1.4rem;">Боринец Анастасия</span>
+                    <span>Официальный партнёр UDS</span>
+                    <span>Эксперт по внедрению для предпринимателей</span>
+                    <!-- ЗАМЕНИТЬ ССЫЛКУ НА WHATSAPP/TELEGRAM -->
+                    <button class="btn-primary" style="background:#17212b; margin-top: 10px;" onclick="window.location.href='https://wa.me/71234567890';">Написать в WhatsApp →</button>
+                </div>
+                <div class="contact-block">
+                    <span>📞 С 8:00 до 19:00 МСК</span>
+                    <span>📧 partner@uds-loyalty.ru <!-- ЗАМЕНИТЬ НА СВОЙ EMAIL --></span>
+                    <span>📍 г.Москва, Резервный проезд, 4</span>
+                    <span>🕒 Выходные: сб, вс</span>
+                </div>
+                <div class="contact-block">
+                    <span>💬 Telegram: @max_uds_partner</span>
+                    <span>📱 Получить консультацию</span>
+                    <!-- ЗАМЕНИТЬ ССЫЛКУ НА TELEGRAM БОТА -->
+                    <button class="btn-outline" onclick="window.open('https://t.me/uds_partner_bot', '_blank');">Перейти в ТГ-бот</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 UDS Loyalty — программа лояльности для бизнеса. Увеличьте выручку и удерживайте клиентов.</p>
+        <p style="margin-top: 8px;"><a href="#" style="color: #2C4EFF;">Политика конфиденциальности</a> | <a href="#" style="color: #2C4EFF;">Договор оферты</a> <!-- ссылки заменить --></p>
+    </div>
+</footer>
+
+<script>
+    // Можно добавить плавный скролл для якорных ссылок
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
